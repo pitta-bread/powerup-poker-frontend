@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg-void: #090C11;
+  --color-bg-table: #0E1117;
+  --color-bg-table-glow: #19202E;
+  --color-bg-panel: #141923;
+  --color-bg-panel-elevated: #1C2333;
+  --color-border-subtle: #263042;
+  --color-accent-cyan: #22D3EE;
+  --color-accent-crimson: #EF4444;
+  --color-accent-lime: #A3E635;
+  --color-accent-gold: #FACC15;
+  --color-text-primary: #F4F6FA;
+  --color-text-muted: #94A3B8;
+  --color-card-face: #F4F6FA;
+  --color-suit-black: #111827;
+  --color-suit-red: #E11D48;
+
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-void);
+    color: var(--color-text-primary);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Carbon matte tabletop surface with subtle hex/dot weave + radial spotlight */
+.carbon-table-bg {
+  background-color: var(--color-bg-table);
+  background-image:
+    radial-gradient(ellipse 72% 58% at 50% 42%, rgba(34, 211, 238, 0.08) 0%, rgba(25, 32, 46, 0.45) 45%, rgba(9, 12, 17, 0.85) 100%),
+    radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
+}
+
+/* Tactile arcade button drop shadow */
+.arcade-btn {
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.48);
+  transition: transform 110ms ease-out, box-shadow 110ms ease-out, filter 110ms ease-out, background-color 110ms ease-out;
+}
+.arcade-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55);
+}
+.arcade-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Active player cyan glow */
+.active-dock-glow {
+  box-shadow:
+    0 0 0 2px var(--color-accent-cyan),
+    0 12px 32px -12px rgba(34, 211, 238, 0.32);
+}
+
+/* Armed power-up pulse */
+@keyframes lime-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px #A3E635,
+      0 0 16px -2px rgba(163, 230, 53, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px #A3E635,
+      0 0 26px 2px rgba(163, 230, 53, 0.72);
+  }
+}
+
+.powerup-armed-pulse {
+  animation: lime-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes cyan-target-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #22D3EE, 0 0 14px rgba(34, 211, 238, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #22D3EE, 0 0 22px rgba(34, 211, 238, 0.75);
+  }
+}
+
+.card-target-pulse {
+  animation: cyan-target-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes card-reveal-flip {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateY(90deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-card-flip {
+  animation: card-reveal-flip 240ms ease-out both;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-slide-in 200ms ease-out both;
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 160ms ease-out both;
+}
+
+@keyframes subtle-nudge {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.animate-nudge {
+  animation: subtle-nudge 220ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .powerup-armed-pulse,
+  .card-target-pulse,
+  .animate-card-flip,
+  .animate-drawer-in,
+  .animate-modal-pop,
+  .animate-nudge {
+    animation: none !important;
+  }
+  .arcade-btn {
+    transition: none !important;
+  }
+}
